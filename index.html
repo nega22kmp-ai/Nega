@@ -1,484 +1,1383 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEGA.S | IT Portfolio</title>
 
-    <title>Nega S | Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
 
-    <link rel="stylesheet" href="style.css">
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+:root{
+    --bg:#050816;
+    --bg2:#0b1026;
+    --card:rgba(255,255,255,.055);
+    --border:rgba(255,255,255,.1);
+    --text:#f5f7ff;
+    --muted:#a8afc5;
+    --primary:#7c5cff;
+    --secondary:#00d9ff;
+    --pink:#ff4ecd;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:Inter,sans-serif;
+    overflow-x:hidden;
+}
+
+/* ===== CURSOR GLOW ===== */
+.cursor{
+    position:fixed;
+    width:350px;
+    height:350px;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(124,92,255,.12),transparent 65%);
+    pointer-events:none;
+    transform:translate(-50%,-50%);
+    z-index:0;
+}
+
+/* ===== LOADER ===== */
+.loader{
+    position:fixed;
+    inset:0;
+    background:#050816;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+    transition:.8s;
+}
+
+.loader-text{
+    font-family:Poppins;
+    font-size:3rem;
+    font-weight:800;
+    letter-spacing:8px;
+    background:linear-gradient(90deg,var(--primary),var(--secondary),var(--pink));
+    background-size:200%;
+    -webkit-background-clip:text;
+    color:transparent;
+    animation:gradient 2s infinite;
+}
+
+@keyframes gradient{
+    0%{background-position:0}
+    50%{background-position:100%}
+    100%{background-position:0}
+}
+
+/* ===== NAVBAR ===== */
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    padding:20px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+    backdrop-filter:blur(18px);
+    background:rgba(5,8,22,.55);
+    border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+.logo{
+    font-family:Poppins;
+    font-size:1.5rem;
+    font-weight:800;
+    text-decoration:none;
+    color:white;
+}
+
+.logo span{
+    color:var(--secondary);
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+.nav-links a{
+    color:#dce1f5;
+    text-decoration:none;
+    font-size:.9rem;
+    position:relative;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:var(--secondary);
+}
+
+.nav-links a::after{
+    content:"";
+    position:absolute;
+    width:0;
+    height:2px;
+    left:0;
+    bottom:-7px;
+    background:var(--secondary);
+    transition:.3s;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+.menu{
+    display:none;
+    font-size:1.7rem;
+    cursor:pointer;
+}
+
+/* ===== SECTIONS ===== */
+section{
+    min-height:100vh;
+    padding:110px 8%;
+    position:relative;
+    overflow:hidden;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+/* ===== HERO ===== */
+.hero{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.hero::before,
+.hero::after{
+    content:"";
+    position:absolute;
+    width:450px;
+    height:450px;
+    border-radius:50%;
+    filter:blur(100px);
+    opacity:.18;
+    z-index:-1;
+}
+
+.hero::before{
+    background:var(--primary);
+    top:10%;
+    left:-10%;
+}
+
+.hero::after{
+    background:var(--secondary);
+    right:-10%;
+    bottom:0;
+}
+
+.hero-content{
+    max-width:850px;
+    text-align:center;
+}
+
+.small-title{
+    color:var(--secondary);
+    letter-spacing:4px;
+    text-transform:uppercase;
+    font-size:.8rem;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-family:Poppins;
+    font-size:clamp(3rem,8vw,6.8rem);
+    line-height:1;
+    margin-bottom:20px;
+    background:linear-gradient(90deg,#fff,var(--secondary),var(--primary));
+    -webkit-background-clip:text;
+    color:transparent;
+    background-size:200%;
+    animation:gradient 5s infinite;
+}
+
+.hero h2{
+    font-size:clamp(1.3rem,3vw,2.2rem);
+    margin-bottom:20px;
+}
+
+.typing{
+    color:var(--secondary);
+}
+
+.hero p{
+    color:var(--muted);
+    max-width:650px;
+    margin:auto;
+    line-height:1.8;
+    font-size:1rem;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:35px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:14px 27px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:600;
+    transition:.4s;
+    border:1px solid var(--border);
+}
+
+.btn-primary{
+    color:white;
+    background:linear-gradient(90deg,var(--primary),#5c7cff);
+    box-shadow:0 0 30px rgba(124,92,255,.3);
+}
+
+.btn-primary:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 45px rgba(124,92,255,.6);
+}
+
+.btn-outline{
+    color:white;
+    background:rgba(255,255,255,.03);
+}
+
+.btn-outline:hover{
+    border-color:var(--secondary);
+    color:var(--secondary);
+    transform:translateY(-5px);
+}
+
+.scroll{
+    position:absolute;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    color:#777f99;
+    font-size:.75rem;
+    letter-spacing:3px;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translate(-50%,0)}
+    50%{transform:translate(-50%,-12px)}
+}
+
+/* ===== SECTION TITLE ===== */
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title span{
+    color:var(--secondary);
+    letter-spacing:3px;
+    font-size:.75rem;
+}
+
+.section-title h2{
+    font-family:Poppins;
+    font-size:clamp(2rem,5vw,3.5rem);
+    margin-top:10px;
+}
+
+.section-title p{
+    color:var(--muted);
+    margin-top:12px;
+}
+
+/* ===== ABOUT ===== */
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1.4fr;
+    gap:60px;
+    align-items:center;
+}
+
+.profile-box{
+    height:420px;
+    border-radius:30px;
+    background:
+        linear-gradient(145deg,rgba(124,92,255,.15),rgba(0,217,255,.05)),
+        var(--card);
+    border:1px solid var(--border);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.profile-circle{
+    width:210px;
+    height:210px;
+    border-radius:50%;
+    border:2px solid rgba(0,217,255,.6);
+    box-shadow:0 0 60px rgba(0,217,255,.25);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:5rem;
+    font-family:Poppins;
+    font-weight:800;
+    color:var(--secondary);
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-18px)}
+}
+
+.about-text h3{
+    font-size:2rem;
+    margin-bottom:20px;
+}
+
+.about-text p{
+    color:var(--muted);
+    line-height:1.9;
+    margin-bottom:20px;
+}
+
+.info{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.info div{
+    padding:15px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:rgba(255,255,255,.03);
+}
+
+.info span{
+    display:block;
+    color:var(--secondary);
+    font-size:.75rem;
+    margin-bottom:5px;
+}
+
+/* ===== SKILLS ===== */
+.skills-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.skill-card{
+    padding:30px;
+    border:1px solid var(--border);
+    border-radius:20px;
+    background:var(--card);
+    transition:.4s;
+}
+
+.skill-card:hover{
+    transform:translateY(-10px);
+    border-color:rgba(0,217,255,.4);
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+
+.skill-icon{
+    font-size:2rem;
+    margin-bottom:20px;
+}
+
+.skill-card h3{
+    margin-bottom:10px;
+}
+
+.skill-card p{
+    color:var(--muted);
+    line-height:1.7;
+    font-size:.9rem;
+}
+
+/* ===== PROJECTS ===== */
+.projects{
+    background:linear-gradient(180deg,var(--bg),var(--bg2),var(--bg));
+}
+
+.project-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.project-card{
+    min-height:360px;
+    padding:30px;
+    border-radius:24px;
+    border:1px solid var(--border);
+    background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+    position:relative;
+    overflow:hidden;
+    transition:.5s;
+}
+
+.project-card::before{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    background:var(--primary);
+    filter:blur(90px);
+    opacity:.15;
+    right:-70px;
+    top:-70px;
+}
+
+.project-card:hover{
+    transform:translateY(-12px) scale(1.02);
+    border-color:rgba(124,92,255,.5);
+}
+
+.project-number{
+    font-size:.8rem;
+    color:var(--secondary);
+    letter-spacing:3px;
+}
+
+.project-card h3{
+    font-size:1.5rem;
+    margin:25px 0 15px;
+}
+
+.project-card p{
+    color:var(--muted);
+    line-height:1.7;
+    font-size:.9rem;
+}
+
+.tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:25px;
+}
+
+.tags span{
+    padding:7px 12px;
+    border-radius:30px;
+    background:rgba(0,217,255,.08);
+    color:#a9f4ff;
+    font-size:.7rem;
+}
+
+.project-link{
+    position:absolute;
+    bottom:25px;
+    color:white;
+    text-decoration:none;
+    font-size:.85rem;
+}
+
+.project-link:hover{
+    color:var(--secondary);
+}
+
+/* ===== TIMELINE ===== */
+.timeline{
+    max-width:850px;
+    margin:auto;
+    position:relative;
+}
+
+.timeline::before{
+    content:"";
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    width:2px;
+    height:100%;
+    background:linear-gradient(var(--primary),var(--secondary));
+}
+
+.timeline-item{
+    width:50%;
+    padding:20px 40px;
+    position:relative;
+}
+
+.timeline-item:nth-child(even){
+    margin-left:50%;
+}
+
+.timeline-content{
+    padding:25px;
+    border:1px solid var(--border);
+    background:var(--card);
+    border-radius:18px;
+}
+
+.timeline-content span{
+    color:var(--secondary);
+    font-size:.75rem;
+}
+
+.timeline-content h3{
+    margin:8px 0;
+}
+
+.timeline-content p{
+    color:var(--muted);
+    font-size:.9rem;
+    line-height:1.6;
+}
+
+/* ===== CONTACT ===== */
+.contact-box{
+    max-width:850px;
+    margin:auto;
+    padding:50px;
+    border-radius:30px;
+    text-align:center;
+    border:1px solid var(--border);
+    background:
+        radial-gradient(circle at top right,rgba(124,92,255,.15),transparent 40%),
+        var(--card);
+}
+
+.contact-box h2{
+    font-family:Poppins;
+    font-size:2.5rem;
+    margin-bottom:15px;
+}
+
+.contact-box p{
+    color:var(--muted);
+    line-height:1.7;
+    margin-bottom:30px;
+}
+
+.socials{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.socials a{
+    width:50px;
+    height:50px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:50%;
+    border:1px solid var(--border);
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.socials a:hover{
+    color:var(--secondary);
+    border-color:var(--secondary);
+    transform:translateY(-6px) rotate(8deg);
+}
+
+/* ===== FOOTER ===== */
+footer{
+    padding:30px;
+    text-align:center;
+    border-top:1px solid var(--border);
+    color:#70788f;
+    font-size:.8rem;
+}
+
+/* ===== REVEAL ANIMATION ===== */
+.reveal{
+    opacity:0;
+    transform:translateY(60px);
+    transition:1s ease;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* ===== PARTICLES ===== */
+.particle{
+    position:fixed;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    opacity:.35;
+    pointer-events:none;
+    z-index:-1;
+    animation:particleMove linear infinite;
+}
+
+@keyframes particleMove{
+    from{transform:translateY(100vh)}
+    to{transform:translateY(-20vh)}
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+
+    .nav-links{
+        position:absolute;
+        top:70px;
+        right:-100%;
+        width:230px;
+        padding:25px;
+        flex-direction:column;
+        background:rgba(8,12,30,.95);
+        border:1px solid var(--border);
+        border-radius:15px;
+        transition:.4s;
+    }
+
+    .nav-links.show{
+        right:20px;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    .about-grid{
+        grid-template-columns:1fr;
+    }
+
+    .skills-grid,
+    .project-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .timeline::before{
+        left:10px;
+    }
+
+    .timeline-item,
+    .timeline-item:nth-child(even){
+        width:100%;
+        margin-left:0;
+        padding-left:35px;
+        padding-right:0;
+    }
+}
+
+@media(max-width:600px){
+
+    section{
+        padding:100px 6%;
+    }
+
+    .hero h1{
+        font-size:3.5rem;
+    }
+
+    .skills-grid,
+    .project-grid{
+        grid-template-columns:1fr;
+    }
+
+    .profile-box{
+        height:300px;
+    }
+
+    .info{
+        grid-template-columns:1fr;
+    }
+
+    .contact-box{
+        padding:30px 20px;
+    }
+
+    .contact-box h2{
+        font-size:2rem;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
-    <header>
-        <nav class="navbar">
+<!-- LOADER -->
+<div class="loader" id="loader">
+    <div class="loader-text">NEGA.S</div>
+</div>
 
-            <div class="logo">
-                NEGA<span>.</span>
-            </div>
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
 
-            <button class="menu-btn" onclick="toggleMenu()">☰</button>
+<!-- NAVBAR -->
+<nav>
+    <a href="#home" class="logo">NEGA<span>.</span>S</a>
 
-            <ul id="navLinks">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#achievements">Achievements</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
 
-        </nav>
-    </header>
+    <div class="menu" id="menu">☰</div>
+</nav>
 
+<!-- HERO -->
+<section class="hero" id="home">
 
-    <!-- HOME -->
-    <section id="home" class="hero">
+    <div class="hero-content reveal">
 
-        <div class="hero-content">
+        <div class="small-title">WELCOME TO MY PORTFOLIO</div>
 
-            <p class="small-title">HELLO, I'M</p>
+        <h1>NEGA.S</h1>
 
-            <h1>Nega S</h1>
+        <h2>
+            I'm a <span class="typing" id="typing"></span>
+        </h2>
 
-            <h2>Information Technology Student</h2>
+        <p>
+            Information Technology student passionate about building
+            innovative digital solutions, exploring cloud technologies,
+            cybersecurity and creating meaningful technology experiences.
+        </p>
 
-            <p>
-                Exploring Cloud Computing, Cybersecurity and emerging
-                technologies while building practical solutions for
-                real-world problems.
-            </p>
-
-            <div class="buttons">
-                <a href="#projects" class="btn primary">
-                    View My Work
-                </a>
-
-                <a href="#contact" class="btn secondary">
-                    Contact Me
-                </a>
-            </div>
-
-            <div class="social-links">
-
-                <a href="https://github.com/" target="_blank">
-                    GitHub
-                </a>
-
-                <a href="https://linkedin.com/" target="_blank">
-                    LinkedIn
-                </a>
-
-            </div>
-
+        <div class="buttons">
+            <a href="#projects" class="btn btn-primary">Explore My Work</a>
+            <a href="#contact" class="btn btn-outline">Let's Connect</a>
         </div>
 
+    </div>
 
-        <div class="profile-box">
+    <div class="scroll">SCROLL ↓</div>
+</section>
 
-            <div class="profile-circle">
-                NS
+<!-- ABOUT -->
+<section id="about">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+            <span>01 — ABOUT ME</span>
+            <h2>Who I Am</h2>
+            <p>A curious mind with a passion for technology.</p>
+        </div>
+
+        <div class="about-grid">
+
+            <div class="profile-box reveal">
+                <div class="profile-circle">N</div>
             </div>
 
-            <p>IT • CLOUD • SECURITY</p>
+            <div class="about-text reveal">
 
-        </div>
-
-    </section>
-
-
-    <!-- ABOUT -->
-    <section id="about" class="section">
-
-        <div class="section-heading">
-            <span>01</span>
-            <h2>About Me</h2>
-        </div>
-
-        <div class="about-container">
-
-            <div class="about-text">
-
-                <h3>
-                    Curious learner. Problem solver.
-                    Future technology professional.
-                </h3>
+                <h3>Turning Ideas Into Digital Experiences.</h3>
 
                 <p>
-                    I am an Information Technology student interested in
-                    learning how technology can solve real-world problems.
+                    I'm an Information Technology student who enjoys
+                    exploring emerging technologies and transforming
+                    ideas into practical projects.
                 </p>
 
                 <p>
-                    My current areas of interest include Cloud Computing
-                    and Cybersecurity. I enjoy participating in technical
-                    events, projects, presentations and competitions.
+                    My interests include Cloud Computing, Cybersecurity,
+                    Web Development and Digital Innovation. I continuously
+                    learn new technologies and participate in technical
+                    events, presentations and project competitions.
                 </p>
 
-            </div>
+                <div class="info">
 
+                    <div>
+                        <span>EDUCATION</span>
+                        Information Technology
+                    </div>
 
-            <div class="info-card">
+                    <div>
+                        <span>INTEREST</span>
+                        Cloud Computing
+                    </div>
 
-                <div>
-                    <small>EDUCATION</small>
-                    <strong>Information Technology</strong>
-                </div>
+                    <div>
+                        <span>FOCUS</span>
+                        Digital Innovation
+                    </div>
 
-                <div>
-                    <small>COLLEGE</small>
-                    <strong>
-                        Dr. Mahalingam College of Engineering
-                        and Technology
-                    </strong>
-                </div>
+                    <div>
+                        <span>GOAL</span>
+                        Technology Career
+                    </div>
 
-                <div>
-                    <small>INTERESTS</small>
-                    <strong>
-                        Cloud Computing & Cybersecurity
-                    </strong>
-                </div>
-
-                <div>
-                    <small>LOCATION</small>
-                    <strong>Tamil Nadu, India</strong>
                 </div>
 
             </div>
 
         </div>
 
-    </section>
+    </div>
+</section>
 
+<!-- SKILLS -->
+<section id="skills">
 
-    <!-- SKILLS -->
-    <section id="skills" class="section dark-section">
+    <div class="container">
 
-        <div class="section-heading">
-            <span>02</span>
-            <h2>Skills</h2>
+        <div class="section-title reveal">
+            <span>02 — SKILLS</span>
+            <h2>What I Work With</h2>
+            <p>Technologies and areas I'm continuously developing.</p>
         </div>
-
 
         <div class="skills-grid">
 
-            <div class="skill-card">
-                <h3>C</h3>
-                <p>Programming</p>
+            <div class="skill-card reveal">
+                <div class="skill-icon">☁️</div>
+                <h3>Cloud Computing</h3>
+                <p>
+                    Exploring cloud platforms, infrastructure,
+                    deployment concepts and cloud-based solutions.
+                </p>
             </div>
 
-            <div class="skill-card">
-                <h3>Java</h3>
-                <p>Programming</p>
+            <div class="skill-card reveal">
+                <div class="skill-icon">🔐</div>
+                <h3>Cybersecurity</h3>
+                <p>
+                    Learning security fundamentals, vulnerabilities,
+                    secure systems and cyber awareness.
+                </p>
             </div>
 
-            <div class="skill-card">
-                <h3>Python</h3>
-                <p>Programming</p>
+            <div class="skill-card reveal">
+                <div class="skill-icon">💻</div>
+                <h3>Web Development</h3>
+                <p>
+                    Creating responsive and interactive websites using
+                    modern HTML, CSS and JavaScript.
+                </p>
             </div>
 
-            <div class="skill-card">
-                <h3>HTML</h3>
-                <p>Web Development</p>
+            <div class="skill-card reveal">
+                <div class="skill-icon">⚙️</div>
+                <h3>Programming</h3>
+                <p>
+                    Familiar with programming fundamentals, algorithms,
+                    data structures and problem solving.
+                </p>
             </div>
 
-            <div class="skill-card">
-                <h3>CSS</h3>
-                <p>Web Design</p>
+            <div class="skill-card reveal">
+                <div class="skill-icon">🎨</div>
+                <h3>UI / UX</h3>
+                <p>
+                    Interested in creating clean, intuitive and
+                    user-friendly digital experiences.
+                </p>
             </div>
 
-            <div class="skill-card">
-                <h3>JavaScript</h3>
-                <p>Web Development</p>
-            </div>
-
-            <div class="skill-card">
-                <h3>Cloud</h3>
-                <p>Cloud Computing</p>
-            </div>
-
-            <div class="skill-card">
-                <h3>Cyber</h3>
-                <p>Cybersecurity</p>
-            </div>
-
-            <div class="skill-card">
-                <h3>Git</h3>
-                <p>Version Control</p>
+            <div class="skill-card reveal">
+                <div class="skill-icon">🤖</div>
+                <h3>AI & Innovation</h3>
+                <p>
+                    Exploring generative AI, emerging technologies
+                    and innovative technology applications.
+                </p>
             </div>
 
         </div>
 
-    </section>
+    </div>
+</section>
 
+<!-- PROJECTS -->
+<section class="projects" id="projects">
 
-    <!-- EDUCATION -->
-    <section id="education" class="section">
+    <div class="container">
 
-        <div class="section-heading">
-            <span>03</span>
-            <h2>Education</h2>
+        <div class="section-title reveal">
+            <span>03 — PROJECTS</span>
+            <h2>Featured Work</h2>
+            <p>Some of the ideas I've transformed into projects.</p>
         </div>
 
+        <div class="project-grid">
 
-        <div class="education-card">
+            <div class="project-card reveal">
+                <span class="project-number">PROJECT 01</span>
 
-            <div class="education-dot"></div>
-
-            <div>
-
-                <span class="current">
-                    CURRENT
-                </span>
-
-                <h3>
-                    Information Technology
-                </h3>
-
-                <h4>
-                    Dr. Mahalingam College of Engineering
-                    and Technology
-                </h4>
+                <h3>Smart Plant Monitoring System</h3>
 
                 <p>
-                    Building a strong foundation in programming,
-                    computer systems, networking and emerging
-                    technologies.
+                    A smart monitoring concept designed to monitor
+                    plant conditions and provide useful information
+                    for better plant care.
                 </p>
 
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- PROJECTS -->
-    <section id="projects" class="section dark-section">
-
-        <div class="section-heading">
-            <span>04</span>
-            <h2>Projects</h2>
-        </div>
-
-
-        <div class="projects-grid">
-
-            <div class="project-card">
-
-                <span class="project-tag">
-                    IoT • SMART AGRICULTURE
-                </span>
-
-                <h3>
-                    Smart Plant Monitoring System
-                </h3>
-
-                <p>
-                    A smart monitoring concept designed to observe
-                    plant conditions and support efficient plant care.
-                </p>
-
-                <div class="technologies">
+                <div class="tags">
                     <span>IoT</span>
                     <span>Sensors</span>
-                    <span>Monitoring</span>
+                    <span>Smart System</span>
                 </div>
 
+                <a href="#" class="project-link">View Project →</a>
             </div>
 
+            <div class="project-card reveal">
+                <span class="project-number">PROJECT 02</span>
 
-            <div class="project-card">
-
-                <span class="project-tag">
-                    SECURITY • DIGITAL PAYMENTS
-                </span>
-
-                <h3>
-                    Payment System Security Analysis
-                </h3>
+                <h3>Digital Payment Security Analysis</h3>
 
                 <p>
-                    Analysis of payment-system glitches and security
+                    An analytical project focused on understanding
+                    payment-system glitches and potential security
                     vulnerabilities in digital payment platforms.
                 </p>
 
-                <div class="technologies">
-                    <span>Security</span>
+                <div class="tags">
+                    <span>Cybersecurity</span>
                     <span>Web</span>
-                    <span>Analysis</span>
+                    <span>Security</span>
                 </div>
 
+                <a href="#" class="project-link">View Project →</a>
             </div>
 
+            <div class="project-card reveal">
+                <span class="project-number">PROJECT 03</span>
 
-            <div class="project-card">
-
-                <span class="project-tag">
-                    AI • DETECTION
-                </span>
-
-                <h3>
-                    Fake News Detection
-                </h3>
+                <h3>Fake News Detection</h3>
 
                 <p>
-                    A project concept focused on identifying potentially
-                    misleading news using data-driven techniques.
+                    A concept for identifying misleading information
+                    using data processing and machine-learning
+                    techniques.
                 </p>
 
-                <div class="technologies">
+                <div class="tags">
                     <span>Python</span>
                     <span>AI</span>
                     <span>Data</span>
                 </div>
 
+                <a href="#" class="project-link">View Project →</a>
+            </div>
+
+            <div class="project-card reveal">
+                <span class="project-number">PROJECT 04</span>
+
+                <h3>Personal Portfolio</h3>
+
+                <p>
+                    A modern responsive portfolio website designed
+                    to showcase my skills, projects, achievements
+                    and technology journey.
+                </p>
+
+                <div class="tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                </div>
+
+                <a href="#" class="project-link">View Project →</a>
+            </div>
+
+            <div class="project-card reveal">
+                <span class="project-number">PROJECT 05</span>
+
+                <h3>Hospital Management System</h3>
+
+                <p>
+                    A simple management system concept designed
+                    to organize hospital-related records and
+                    improve information management.
+                </p>
+
+                <div class="tags">
+                    <span>C</span>
+                    <span>Data Structures</span>
+                    <span>Database</span>
+                </div>
+
+                <a href="#" class="project-link">View Project →</a>
+            </div>
+
+            <div class="project-card reveal">
+                <span class="project-number">PROJECT 06</span>
+
+                <h3>Future Innovation</h3>
+
+                <p>
+                    Currently exploring new ideas around cloud,
+                    cybersecurity, AI and digital transformation.
+                </p>
+
+                <div class="tags">
+                    <span>Cloud</span>
+                    <span>AI</span>
+                    <span>Innovation</span>
+                </div>
+
+                <a href="#contact" class="project-link">Collaborate →</a>
             </div>
 
         </div>
 
-    </section>
+    </div>
+</section>
 
+<!-- JOURNEY -->
+<section id="journey">
 
-    <!-- ACHIEVEMENTS -->
-    <section id="achievements" class="section">
+    <div class="container">
 
-        <div class="section-heading">
-            <span>05</span>
-            <h2>Achievements</h2>
+        <div class="section-title reveal">
+            <span>04 — JOURNEY</span>
+            <h2>My Journey</h2>
+            <p>Learning, building and growing step by step.</p>
         </div>
 
+        <div class="timeline">
 
-        <div class="achievement-grid">
-
-            <div class="achievement-card">
-
-                <h3>Science Expo</h3>
-
-                <p>
-                    Participated with the Smart Plant Monitoring
-                    System project and received recognition.
-                </p>
-
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <span>2025</span>
+                    <h3>Started IT Journey</h3>
+                    <p>
+                        Began exploring Information Technology,
+                        programming fundamentals and problem solving.
+                    </p>
+                </div>
             </div>
 
-
-            <div class="achievement-card">
-
-                <h3>Technical Presentations</h3>
-
-                <p>
-                    Participated in paper and poster presentation
-                    activities.
-                </p>
-
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <span>2026</span>
+                    <h3>Projects & Competitions</h3>
+                    <p>
+                        Worked on innovative projects and participated
+                        in technical presentations and competitions.
+                    </p>
+                </div>
             </div>
 
-
-            <div class="achievement-card">
-
-                <h3>Hackathons & Events</h3>
-
-                <p>
-                    Participating in innovation challenges and
-                    technical competitions.
-                </p>
-
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <span>2026</span>
+                    <h3>Exploring Cloud & Security</h3>
+                    <p>
+                        Started developing deeper interest in cloud
+                        computing, cybersecurity and emerging technologies.
+                    </p>
+                </div>
             </div>
 
-
-            <div class="achievement-card">
-
-                <h3>Academic Excellence</h3>
-
-                <p>
-                    Maintaining strong academic performance in
-                    Information Technology.
-                </p>
-
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <span>NEXT</span>
+                    <h3>Building The Future</h3>
+                    <p>
+                        Continuing to learn, build real-world projects
+                        and prepare for an exciting technology career.
+                    </p>
+                </div>
             </div>
 
         </div>
 
-    </section>
+    </div>
+</section>
 
+<!-- CONTACT -->
+<section id="contact">
 
-    <!-- CONTACT -->
-    <section id="contact" class="section contact">
+    <div class="container">
 
-        <div class="section-heading center">
-
-            <span>06</span>
-
+        <div class="section-title reveal">
+            <span>05 — CONTACT</span>
             <h2>Let's Connect</h2>
+            <p>Have an idea or opportunity? Let's create something meaningful.</p>
+        </div>
+
+        <div class="contact-box reveal">
+
+            <h2>Let's Build Something Amazing.</h2>
+
+            <p>
+                I'm always interested in learning, collaborating
+                and exploring innovative technology ideas.
+            </p>
+
+            <div class="buttons">
+                <a href="mailto:yourmail@example.com"
+                   class="btn btn-primary">
+                    Email Me
+                </a>
+            </div>
+
+            <div class="socials">
+
+                <a href="https://github.com/" target="_blank">GH</a>
+
+                <a href="https://www.linkedin.com/" target="_blank">in</a>
+
+                <a href="https://www.instagram.com/" target="_blank">IG</a>
+
+            </div>
 
         </div>
 
-        <p class="contact-text">
-            Have an opportunity, project idea or collaboration
-            in mind? Let's connect!
-        </p>
+    </div>
+</section>
+
+<footer>
+    © 2026 NEGA.S — Designed & Built with Passion.
+</footer>
+
+<script>
+
+/* ===== LOADER ===== */
+window.addEventListener("load", () => {
+    setTimeout(() => {
+        document.getElementById("loader").style.opacity = "0";
+
+        setTimeout(() => {
+            document.getElementById("loader").style.display = "none";
+        }, 700);
+
+    }, 1200);
+});
 
 
-        <div class="contact-grid">
+/* ===== MOBILE MENU ===== */
+const menu = document.getElementById("menu");
+const navLinks = document.getElementById("navLinks");
 
-            <a href="mailto:YOUR_EMAIL@gmail.com"
-               class="contact-card">
+menu.addEventListener("click", () => {
+    navLinks.classList.toggle("show");
+});
 
-                <small>EMAIL</small>
-
-                <strong>
-                    YOUR_EMAIL@gmail.com
-                </strong>
-
-            </a>
-
-
-            <a href="https://linkedin.com/"
-               target="_blank"
-               class="contact-card">
-
-                <small>LINKEDIN</small>
-
-                <strong>
-                    LinkedIn Profile
-                </strong>
-
-            </a>
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+    });
+});
 
 
-            <a href="https://github.com/"
-               target="_blank"
-               class="contact-card">
+/* ===== TYPING ANIMATION ===== */
+const typingElement = document.getElementById("typing");
 
-                <small>GITHUB</small>
+const words = [
+    "IT Student",
+    "Cloud Enthusiast",
+    "Cybersecurity Learner",
+    "Web Developer",
+    "Tech Explorer"
+];
 
-                <strong>
-                    GitHub Profile
-                </strong>
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
 
-            </a>
+function typeEffect(){
 
-        </div>
+    const currentWord = words[wordIndex];
 
-    </section>
+    if(!deleting){
+        typingElement.textContent =
+            currentWord.substring(0,charIndex + 1);
+
+        charIndex++;
+
+        if(charIndex === currentWord.length){
+            deleting = true;
+            setTimeout(typeEffect,1200);
+            return;
+        }
+
+    }else{
+
+        typingElement.textContent =
+            currentWord.substring(0,charIndex - 1);
+
+        charIndex--;
+
+        if(charIndex === 0){
+            deleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+        }
+    }
+
+    setTimeout(typeEffect, deleting ? 55 : 90);
+}
+
+typeEffect();
 
 
-    <!-- FOOTER -->
-    <footer>
+/* ===== SCROLL REVEAL ===== */
+const revealElements =
+    document.querySelectorAll(".reveal");
 
-        <p>
-            © 2026 Nega S | Built with HTML, CSS & JavaScript
-        </p>
+function revealOnScroll(){
 
-    </footer>
+    revealElements.forEach(element => {
+
+        const windowHeight =
+            window.innerHeight;
+
+        const elementTop =
+            element.getBoundingClientRect().top;
+
+        if(elementTop < windowHeight - 100){
+            element.classList.add("active");
+        }
+
+    });
+}
+
+window.addEventListener("scroll", revealOnScroll);
+
+revealOnScroll();
 
 
-    <script src="script.js"></script>
+/* ===== CURSOR GLOW ===== */
+const cursor = document.getElementById("cursor");
+
+document.addEventListener("mousemove", e => {
+
+    cursor.style.left = e.clientX + "px";
+    cursor.style.top = e.clientY + "px";
+
+});
+
+
+/* ===== PARTICLES ===== */
+for(let i = 0; i < 45; i++){
+
+    const particle =
+        document.createElement("div");
+
+    particle.classList.add("particle");
+
+    particle.style.left =
+        Math.random() * 100 + "vw";
+
+    particle.style.animationDuration =
+        (8 + Math.random() * 15) + "s";
+
+    particle.style.animationDelay =
+        Math.random() * 10 + "s";
+
+    particle.style.opacity =
+        Math.random() * .5;
+
+    document.body.appendChild(particle);
+}
+
+
+/* ===== CARD TILT EFFECT ===== */
+document.querySelectorAll(".project-card")
+.forEach(card => {
+
+    card.addEventListener("mousemove", e => {
+
+        const rect = card.getBoundingClientRect();
+
+        const x =
+            e.clientX - rect.left;
+
+        const y =
+            e.clientY - rect.top;
+
+        const centerX =
+            rect.width / 2;
+
+        const centerY =
+            rect.height / 2;
+
+        const rotateX =
+            ((y - centerY) / centerY) * -5;
+
+        const rotateY =
+            ((x - centerX) / centerX) * 5;
+
+        card.style.transform =
+            `perspective(700px)
+             rotateX(${rotateX}deg)
+             rotateY(${rotateY}deg)
+             scale(1.02)`;
+
+    });
+
+    card.addEventListener("mouseleave", () => {
+
+        card.style.transform =
+            "perspective(700px) rotateX(0) rotateY(0) scale(1)";
+
+    });
+
+});
+
+
+/* ===== ACTIVE NAV ON SCROLL ===== */
+const sections =
+    document.querySelectorAll("section");
+
+const navItems =
+    document.querySelectorAll(".nav-links a");
+
+window.addEventListener("scroll", () => {
+
+    let current = "";
+
+    sections.forEach(section => {
+
+        const sectionTop =
+            section.offsetTop - 150;
+
+        if(pageYOffset >= sectionTop){
+            current = section.getAttribute("id");
+        }
+
+    });
+
+    navItems.forEach(item => {
+
+        item.style.color = "";
+
+        if(item.getAttribute("href") === "#" + current){
+            item.style.color = "var(--secondary)";
+        }
+
+    });
+
+});
+
+</script>
 
 </body>
 </html>
+```
